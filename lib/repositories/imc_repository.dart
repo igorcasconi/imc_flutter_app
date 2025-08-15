@@ -1,20 +1,32 @@
-import 'package:imc_flutter_app/models/user_model.dart';
+import 'package:hive/hive.dart';
+import 'package:imc_flutter_app/models/imc_hive_model.dart';
+import 'package:imc_flutter_app/shared/constants/imc_constants.dart';
 import 'package:imc_flutter_app/shared/utils/imc.dart';
 
 class ImcRepository {
-  final List<User> _imcsUser = [];
+  static late Box _box;
 
-  Future<void> addIMC(User user) async {
-    var imc = IMC.getIMC(user.height, user.weight);
+  ImcRepository._create();
 
-    user.imc = imc;
+  static Future<ImcRepository> load() async {
+    if (Hive.isBoxOpen(ImcConstants.imcNode)) {
+      _box = Hive.box(ImcConstants.imcNode);
+    } else {
+      _box = await Hive.openBox(ImcConstants.imcNode);
+    }
 
-    await Future.delayed(const Duration(milliseconds: 100));
-    _imcsUser.add(user);
+    return ImcRepository._create();
   }
 
-  Future<List<User>> listIMCS() async {
-    await Future.delayed(const Duration(milliseconds: 100));
-    return _imcsUser;
+  save(ImcHiveModel imcInfo) {
+    var imcData = IMC.getIMC(imcInfo.height, imcInfo.weight);
+
+    imcInfo.imc = imcData;
+
+    _box.add(imcInfo);
+  }
+
+  List<ImcHiveModel> loadIMC() {
+    return _box.values.cast<ImcHiveModel>().toList();
   }
 }
