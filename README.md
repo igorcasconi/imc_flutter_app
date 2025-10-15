@@ -1,16 +1,19 @@
 # imc_flutter_app
 
-A new Flutter project.
+# 📱 Aplicativo Flutter - Calcule seu IMC 
 
-## Getting Started
+Este projeto é um aplicativo desenvolvido em **Flutter** salva o IMC'S calculados a partir do valor de Peso e altura que usuário insere.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 🚀 Funcionalidades  
+- 🔍 **Salvar IMC já calculado**: Peso/Altura que o usuário inserir.  
+- 📂 **Listar IMC's calculados**: consulte todos os IMC's calculados que já foram salvos em uma tela dedicada.  
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠️ Tecnologias Utilizadas  
+- **Flutter** (SDK cross-platform)  
+- **Dart** (linguagem de programação)
+
+
